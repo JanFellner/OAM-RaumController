@@ -30,6 +30,18 @@
         #define OPENKNX_BI_ONLEVEL LOW
     #endif
 
+    // KNX-MultiSensor: AB-SmartHouse Presence MultiSensor (DEVICE_AB_PRE) mit 4 statt 2 Binaereingaengen
+    // BIN_0 = GPIO14, BIN_1 = GPIO15, BIN_2 = GPIO16, BIN_3 = GPIO17 (Optokoppler, LOW aktiv)
+    #ifdef DEVICE_KNX_MULTISENSOR
+        #ifndef DEVICE_AB_PRE
+            #error "DEVICE_KNX_MULTISENSOR needs DEVICE_AB_PRE"
+        #endif
+        #undef OPENKNX_BI_GPIO_PINS
+        #undef OPENKNX_BI_GPIO_COUNT
+        #define OPENKNX_BI_GPIO_PINS 14, 15, 16, 17
+        #define OPENKNX_BI_GPIO_COUNT 4
+    #endif
+
     // Taster als RaumController
     #ifdef DEVICE_UP1_TAS_4X
         #undef OPENKNX_BI_GPIO_PINS
